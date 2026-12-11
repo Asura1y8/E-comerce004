@@ -1,0 +1,46 @@
+const accessories = [
+  {
+    id: 1,
+    name: "Wireless Mouse",
+    price: 25.00,
+    qty: 20,
+    image: "/images/wireless-mouse.jpg"
+  },
+  {
+    id: 2,
+    name: "Mechanical Keyboard",
+    price: 75.00,
+    qty: 15,
+    image: "/images/mechanical-keyboard.jpg"
+  },
+  {
+    id: 3,
+    name: "USB-C Hub (7-in-1)",
+    price: 45.00,
+    qty: 18,
+    image: "/images/usb-c-hub.jpg"
+  },
+  {
+    id: 4,
+    name: "Laptop Stand",
+    price: 30.00,
+    qty: 25,
+    image: "/images/laptop-stand.jpg"
+  },
+  {
+    id: 5,
+    name: "Gaming Headset",
+    price: 60.00,
+    qty: 12,
+    image: "/images/gaming-headset.jpg"
+  },
+  {
+    id: 6,
+    name: "Laptop Sleeve (15-16\")",
+    price: 22.00,
+    qty: 30,
+    image: "/images/laptop-sleeve.jpg"
+  }
+];
+
+export default accessories;
