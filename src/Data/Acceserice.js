@@ -4,7 +4,7 @@ const accessories = [
     name: "Wireless Mouse",
     price: 25.00,
     qty: 20,
-    image: "/images/wireless-mouse.jpg"
+    image: "https://i.pinimg.com/736x/6c/30/e1/6c30e1d15f8a29a295313599a329fc1b.jpg"
   },
   {
     id: 2,
