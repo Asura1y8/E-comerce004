@@ -15,31 +15,38 @@ const accessories = [
   },
   {
     id: 3,
-    name: "USB-C Hub (7-in-1)",
+    name: "Anker USB-C Hub (7-in-1)",
     price: 45.00,
     qty: 18,
-    image: "/images/usb-c-hub.jpg"
+    image: "https://i.pinimg.com/1200x/ea/78/fd/ea78fdd6214d10eeca2d070a9a7819da.jpg"
   },
   {
     id: 4,
     name: "Laptop Stand",
     price: 30.00,
     qty: 25,
-    image: "/images/laptop-stand.jpg"
+    image: "https://i.pinimg.com/1200x/90/e0/ba/90e0ba66345d4429059fbce49a1ecc1a.jpg"
   },
   {
     id: 5,
     name: "Gaming Headset",
     price: 60.00,
     qty: 12,
-    image: "/images/gaming-headset.jpg"
+    image: "https://i.pinimg.com/1200x/7e/37/f7/7e37f7bf17027c0d2b7fc651c4d36c27.jpg"
   },
   {
     id: 6,
     name: "Laptop Sleeve (15-16\")",
     price: 22.00,
     qty: 30,
-    image: "/images/laptop-sleeve.jpg"
+    image: "https://i.pinimg.com/1200x/52/54/e6/5254e605b200e3cb37c326d7bc7c8401.jpg"
+  },
+  {
+    id:7,
+    name:"ADATA USB Flash 64GB",
+    price:9,
+    qty:20,
+    image:'https://i.pinimg.com/1200x/5d/df/8a/5ddf8a415b410f8babaa12cc7b000c51.jpg'
   }
 ];
 

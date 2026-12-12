@@ -6,6 +6,7 @@ import About from './Component/About'
 import Contact from './Component/Contact'
 import Product from './Component/Product'
 import ProductDetail from './Component/ProductDetail'
+import Access from './Component/Access'
 import Cart from './Component/Cart'
 import Checkout from './Component/Checkout'
 import Footer from './Component/Footer'
@@ -80,11 +81,24 @@ function App() {
             }
           />
           <Route
+            path="/accessory"
+            element={
+              <Access
+                cart={cart}
+                onAddToCart={handleAddToCart}
+              />
+            }
+          />
+          <Route
             path="/product/:id"
             element={<ProductDetail cart={cart} onAddToCart={handleAddToCart} />}
           />
           <Route
             path="/products/:id"
+            element={<ProductDetail cart={cart} onAddToCart={handleAddToCart} />}
+          />
+          <Route
+            path="/accessory/:id"
             element={<ProductDetail cart={cart} onAddToCart={handleAddToCart} />}
           />
           <Route

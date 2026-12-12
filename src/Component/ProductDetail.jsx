@@ -1,18 +1,23 @@
 import React, { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import products from '../Data/Product';
+import accessories from '../Data/Acceserice';
 
 function ProductDetail({ cart, onAddToCart }) {
   const { id } = useParams(); // Gets the :id from the URL (e.g., /product/1)
+  const location = useLocation();
+  const isAccessory = location.pathname.startsWith('/accessory/');
+  const category = isAccessory ? 'accessory' : 'product';
+  const catalog = isAccessory ? accessories : products;
   const [quantity, setQuantity] = useState(1);
   const [addedMessage, setAddedMessage] = useState(false);
 
   // Find the matching product by ID
-  const product = products.find((item) => item.id === Number(id));
+  const product = catalog.find((item) => item.id === Number(id));
   const quantityInCart =
     cart.find(
       (item) =>
-        item.id === product?.id && (item.category ?? 'product') === 'product'
+        item.id === product?.id && (item.category ?? 'product') === category
     )?.cartQty ?? 0;
   const availableQuantity = product ? product.qty - quantityInCart : 0;
 
@@ -47,7 +52,7 @@ function ProductDetail({ cart, onAddToCart }) {
   };
 
   const handleAdd = () => {
-    onAddToCart(product, quantity);
+    onAddToCart({ ...product, category }, quantity);
     setAddedMessage(true);
     setTimeout(() => setAddedMessage(false), 2000);
   };
@@ -60,7 +65,7 @@ function ProductDetail({ cart, onAddToCart }) {
           to="/product"
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-indigo-600 mb-6 transition"
         >
-          <span>← Back to All Products</span>
+          <span>← Back to Store</span>
         </Link>
 
         {/* Product Detail Card */}

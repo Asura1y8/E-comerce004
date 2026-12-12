@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import accessories from '../Data/Acceserice';
 
 function Access({ cart = [], onAddToCart }) {
@@ -31,19 +32,27 @@ function Access({ cart = [], onAddToCart }) {
             >
               {/* Image */}
               <div className="relative bg-slate-100 aspect-[3/2] overflow-hidden">
-                <img
-                  src={pro.image}
-                  alt={pro.name}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                />
+                <Link
+                  to={`/accessory/${pro.id}`}
+                  aria-label={`View ${pro.name} details`}
+                >
+                  <img
+                    src={pro.image}
+                    alt={pro.name}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                  />
+                </Link>
               </div>
 
               {/* Card Body */}
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="text-lg font-semibold text-slate-900 line-clamp-1">
+                  <Link
+                    to={`/accessory/${pro.id}`}
+                    className="text-lg font-semibold text-slate-900 line-clamp-1 hover:text-indigo-600"
+                  >
                     {pro.name}
-                  </h3>
+                  </Link>
 
                   <p className="text-2xl font-bold text-indigo-600 mt-2">
                     ${Number(pro.price).toFixed(2)}
@@ -59,11 +68,17 @@ function Access({ cart = [], onAddToCart }) {
 
                 {/* Buttons */}
                 <div className="mt-5 pt-4 border-t border-slate-100 flex gap-2">
+                  <Link
+                    to={`/accessory/${pro.id}`}
+                    className="flex-1 px-3 py-2 text-sm font-medium text-center text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition"
+                  >
+                    View Detail
+                  </Link>
                   <button
                     type="button"
                     disabled={isOutOfStock}
                     onClick={() => handleAddToCart(pro)}
-                    className={`w-full px-3 py-2 text-sm font-medium rounded-lg transition ${
+                    className={`flex-1 px-3 py-2 text-sm font-medium rounded-lg transition ${
                       isOutOfStock
                         ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
                         : 'bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer'

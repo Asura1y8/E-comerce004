@@ -32,7 +32,9 @@ function Product({ cart, onAddToCart, onDecreaseCartQuantity, onClearCart }) {
                   (item) => item.id === pro.id && (item.category ?? 'product') === category
                 );
                 const isOutOfStock = itemInCart && itemInCart.cartQty >= pro.qty;
-                const detailLink = category === 'product' ? `/product/${pro.id}` : null;
+                const detailLink = category === 'product'
+                  ? `/product/${pro.id}`
+                  : `/accessory/${pro.id}`;
 
                 return (
                   <div
