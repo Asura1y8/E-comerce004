@@ -11,7 +11,7 @@ const accessories = [
     name: "Mechanical Keyboard",
     price: 75.00,
     qty: 15,
-    image: "/images/mechanical-keyboard.jpg"
+    image: "https://i.pinimg.com/1200x/d8/c6/46/d8c6469c906d8e536f98e2a3c3537c8e.jpg"
   },
   {
     id: 3,
