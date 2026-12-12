@@ -1,20 +1,26 @@
 import React, { useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faLocationDot,
+  faPhone,
+  faEnvelope,
+} from "@fortawesome/free-solid-svg-icons";
 
 const contactMethods = [
   {
-    icon: "📍",
+    icon: faLocationDot,
     title: "Visit Our Store",
     detail: "Street 271, Phnom Penh, Cambodia",
     subtext: "Open Mon – Sun, 9:00 AM – 7:00 PM",
   },
   {
-    icon: "📞",
+    icon: faPhone,
     title: "Call or Telegram",
     detail: "+855 12 345 678",
     subtext: "Fastest response for stock & spec checks",
   },
   {
-    icon: "✉️",
+    icon: faEnvelope,
     title: "Email Support",
     detail: "support@techgearstore.com",
     subtext: "Replies within 2 business hours",
@@ -90,8 +96,8 @@ function Contact() {
               key={item.title}
               className="rounded-2xl border border-slate-200 bg-white p-6 shadow-md"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-50 text-xl">
-                {item.icon}
+              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-50 text-lg text-blue-600">
+                <FontAwesomeIcon icon={item.icon} />
               </span>
               <h2 className="mt-4 text-base font-bold text-slate-900">
                 {item.title}
@@ -205,7 +211,7 @@ function Contact() {
                 <textarea
                   id="message"
                   name="message"
-                  rows="4"
+                  rows={4}
                   required
                   value={formData.message}
                   onChange={handleChange}

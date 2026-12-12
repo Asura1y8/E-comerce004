@@ -1,11 +1,21 @@
-import React from "react";
 import { Link } from "react-router-dom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faIcons,
+  faLaptop,
+  faKeyboard,
+  faPlug,
+  faBriefcase,
+  faShieldHalved,
+  faTruckFast,
+  faHeadset,
+} from "@fortawesome/free-solid-svg-icons";
 
 const categories = [
-  { name: "Laptops", slug: "laptops", count: "24 Models", icon: "💻" },
-  { name: "Keyboards & Mice", slug: "peripherals", count: "40+ Items", icon: "⌨️" },
-  { name: "Chargers & Docks", slug: "power-docks", count: "18 Items", icon: "🔌" },
-  { name: "Bags & Sleeves", slug: "bags", count: "15 Items", icon: "🎒" },
+  { name: "Laptops", slug: "laptops", count: "24 Models", icon: faLaptop },
+  { name: "Keyboards & Mice", slug: "peripherals", count: "40+ Items", icon: faKeyboard },
+  { name: "Chargers & Docks", slug: "power-docks", count: "18 Items", icon: faPlug },
+  { name: "Bags & Sleeves", slug: "bags", count: "15 Items", icon: faBriefcase },
 ];
 
 const featuredProducts = [
@@ -164,8 +174,8 @@ function Home() {
               to={`/product?category=${cat.slug}`}
               className="group flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-500 hover:shadow-md"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50 text-2xl transition group-hover:bg-blue-600">
-                {cat.icon}
+              <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50 text-xl text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white">
+                <FontAwesomeIcon icon={cat.icon} aria-hidden="true" />
               </span>
               <div>
                 <h3 className="font-semibold text-slate-900 group-hover:text-blue-600">
@@ -258,8 +268,8 @@ function Home() {
       <section className="border-t border-slate-200 bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:grid-cols-3 sm:px-6 lg:px-8">
           <div className="flex items-start gap-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-lg">
-              🛡️
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-lg text-blue-600">
+              <FontAwesomeIcon icon={faShieldHalved} aria-hidden="true" />
             </div>
             <div>
               <h4 className="font-bold text-slate-900">1-Year Official Warranty</h4>
@@ -270,8 +280,8 @@ function Home() {
           </div>
 
           <div className="flex items-start gap-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-lg">
-              🚚
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-lg text-blue-600">
+              <FontAwesomeIcon icon={faTruckFast} aria-hidden="true" />
             </div>
             <div>
               <h4 className="font-bold text-slate-900">Fast Local Delivery</h4>
@@ -282,8 +292,8 @@ function Home() {
           </div>
 
           <div className="flex items-start gap-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-lg">
-              ⚙️
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-lg text-blue-600">
+              <FontAwesomeIcon icon={faHeadset} aria-hidden="true" />
             </div>
             <div>
               <h4 className="font-bold text-slate-900">Free Setup &amp; Support</h4>

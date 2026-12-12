@@ -55,9 +55,9 @@ function Product({ cart, onAddToCart, onDecreaseCartQuantity, onClearCart }) {
                           className="w-full h-full object-cover"
                         />
                       )}
-                      {category === 'product' && pro.spec && (
+                      {category === 'product' && (
                         <span className="absolute top-3 left-3 bg-indigo-600/90 text-white text-xs font-semibold px-2.5 py-1 rounded-full shadow-sm">
-                          Specifications
+                          5% OFF
                         </span>
                       )}
                     </div>

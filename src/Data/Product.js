@@ -3,7 +3,7 @@ const product = [
     id: 1,
     name: "Asus Rog Strix",
     price: 1599.00,
-    qty: 30,
+    qty: 0,
     spec: "Intel Core Ultra 9 / Ryzen 9 HX, NVIDIA GeForce RTX 4070/5070+, 16GB–32GB RAM, 1TB SSD, 16\"/17\" high-refresh display",
     image: "https://i.pinimg.com/1200x/38/a4/c3/38a4c3171fde68bbb5e301a66f471053.jpg"
   },

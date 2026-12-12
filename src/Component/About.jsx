@@ -1,5 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faCircleCheck,
+  faComments,
+  faScrewdriverWrench,
+} from "@fortawesome/free-solid-svg-icons";
 
 const stats = [
   { label: "Happy Customers", value: "2,500+" },
@@ -10,19 +16,19 @@ const stats = [
 
 const values = [
   {
-    icon: "✅",
+    icon: faCircleCheck,
     title: "100% Genuine Hardware",
     description:
       "Every laptop, keyboard, mouse, and charger is sourced from authorized distributors with verifiable serial numbers.",
   },
   {
-    icon: "🛠️",
+    icon: faScrewdriverWrench,
     title: "In-House Tech & Setup Support",
     description:
       "We test every machine before handover, install essential drivers, and help you pick accessories that actually fit your setup.",
   },
   {
-    icon: "💬",
+    icon: faComments,
     title: "Honest Recommendations",
     description:
       "Whether you are a student, office worker, creator, or gamer, we match your budget to the right specs—never overselling.",
@@ -119,8 +125,8 @@ function About() {
                 key={item.title}
                 className="rounded-xl border border-slate-200 bg-slate-50 p-6 transition hover:border-blue-400 hover:bg-white hover:shadow-md"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-100 text-xl">
-                  {item.icon}
+                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-100 text-lg text-blue-600">
+                  <FontAwesomeIcon icon={item.icon} aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 text-lg font-bold text-slate-900">
                   {item.title}
