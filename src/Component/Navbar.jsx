@@ -33,12 +33,12 @@ function Navbar({ cartCount = 0 }) {
         {/* Brand Logo */}
         <NavLink to="/" className="flex items-center gap-3 group">
           <img
-            src="https://i.pinimg.com/736x/53/fb/22/53fb228adc7e31238e477f1732c0f7e5.jpg"
+            src="https://i.pinimg.com/736x/df/c9/3c/dfc93c50c6ac1ae9eb72dd1ea70f64a0.jpg"
             alt="Brand Logo"
             className="h-10 w-10 rounded-full object-cover ring-2 ring-indigo-100 transition-transform duration-200 group-hover:scale-105"
           />
           <span className="text-xl font-bold tracking-tight text-gray-900">
-            Computer Store<span className="text-indigo-600">.</span>
+            Smart Tech Store<span className="text-indigo-600">.</span>
           </span>
         </NavLink>
 
