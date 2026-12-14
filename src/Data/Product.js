@@ -75,7 +75,7 @@ const products = [
     salePrice: 807.50,
     qty: 22,
     spec: "AMD Ryzen 7 8845H / Intel Core i5-13500HX, NVIDIA GeForce RTX 4050/4070, 16GB-32GB RAM, 512GB-1TB SSD, 16\" display",
-    image: "https://i.pinimg.com/736x/92/5f/b2/925fb2adfcedea32edb93abd23a33eac.jpg"
+    image: "https://i.pinimg.com/1200x/db/d4/39/dbd43979427eb712a4e6920045dfbb20.jpg"
   },
 
   {
@@ -84,6 +84,7 @@ const products = [
     price:1599.00,
     discountPercent: DISCOUNT_PERCENT,
     salePrice: 1409.00,
+    qty:10,
     spec:"AMD Ryzen 5 7520U,AMD Radeon 610M, 16GB-32GB RAM, 512GB-1TB SSD, 15\" Display",
     image:'https://i.pinimg.com/736x/6b/a9/38/6ba938548e998e773008b76007982bb8.jpg'
   }
