@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
-import products from '../Data/Product';
+import products, { DISCOUNT_PERCENT, getSalePrice } from '../Data/Product';
 import accessories from '../Data/Acceserice';
 
 function ProductDetail({ cart, onAddToCart }) {
@@ -78,9 +78,9 @@ function ProductDetail({ cart, onAddToCart }) {
                 alt={product.name}
                 className="w-full max-w-md rounded-xl object-cover shadow-sm"
               />
-              {product.spec && (
+              {!isAccessory && (
                 <span className="absolute top-6 left-6 bg-indigo-600 text-white text-xs font-semibold px-3 py-1 rounded-full shadow">
-                  Specifications
+                  {DISCOUNT_PERCENT}% OFF
                 </span>
               )}
             </div>
@@ -96,9 +96,20 @@ function ProductDetail({ cart, onAddToCart }) {
                   {product.name}
                 </h1>
 
-                <p className="text-3xl font-bold text-indigo-600 mt-4">
-                  ${product.price.toFixed(2)}
-                </p>
+                {isAccessory ? (
+                  <p className="text-3xl font-bold text-indigo-600 mt-4">
+                    ${product.price.toFixed(2)}
+                  </p>
+                ) : (
+                  <div className="mt-4">
+                    <p className="text-3xl font-bold text-indigo-600">
+                      ${getSalePrice(product).toFixed(2)}
+                    </p>
+                    <del className="text-lg text-slate-500">
+                      ${product.price.toFixed(2)}
+                    </del>
+                  </div>
+                )}
 
                 <div className="mt-4 flex items-center gap-2">
                   <span
@@ -160,7 +171,7 @@ function ProductDetail({ cart, onAddToCart }) {
                   >
                     {addedMessage
                       ? `✓ Added ${quantity} to Cart!`
-                      : `Add to Cart — $${(product.price * quantity).toFixed(2)}`}
+                      : `Add to Cart — $${((isAccessory ? product.price : getSalePrice(product)) * quantity).toFixed(2)}`}
                   </button>
                 </div>
               </div>

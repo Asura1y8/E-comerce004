@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom'
 
 function Cart({ cart, onAddToCart, onDecreaseCartQuantity }) {
-  const total = cart.reduce((sum, item) => sum + item.price * item.cartQty, 0)
+  const getItemPrice = (item) =>
+    (item.category ?? 'product') === 'product' && typeof item.salePrice === 'number'
+      ? item.salePrice
+      : item.price
+  const total = cart.reduce((sum, item) => sum + getItemPrice(item) * item.cartQty, 0)
 
   return (
     <section className="mx-auto max-w-5xl py-8 text-slate-800">
@@ -28,7 +32,7 @@ function Cart({ cart, onAddToCart, onDecreaseCartQuantity }) {
                 <div>
                   <h2 className="font-semibold text-slate-900">{item.name}</h2>
                   <p className="text-sm text-slate-500">
-                    ${item.price.toFixed(2)} each
+                    ${getItemPrice(item).toFixed(2)} each
                   </p>
                 </div>
 
@@ -54,7 +58,7 @@ function Cart({ cart, onAddToCart, onDecreaseCartQuantity }) {
                     </button>
                   </div>
                   <span className="w-24 text-right font-semibold">
-                    ${(item.price * item.cartQty).toFixed(2)}
+                    ${(getItemPrice(item) * item.cartQty).toFixed(2)}
                   </span>
                 </div>
               </li>

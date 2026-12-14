@@ -14,7 +14,11 @@ function Checkout({ cart = [], setCart }) {
   const [orderPlaced, setOrderPlaced] = useState(false);
 
   // Calculations
-  const subtotal = cart.reduce((sum, item) => sum + item.price * item.cartQty, 0);
+  const getItemPrice = (item) =>
+    (item.category ?? 'product') === 'product' && typeof item.salePrice === 'number'
+      ? item.salePrice
+      : item.price;
+  const subtotal = cart.reduce((sum, item) => sum + getItemPrice(item) * item.cartQty, 0);
   const shipping = subtotal > 0 ? 5.0 : 0; // $5 flat shipping
   const total = subtotal + shipping;
 
@@ -257,7 +261,7 @@ function Checkout({ cart = [], setCart }) {
                       <p className="text-slate-500">Qty: {item.cartQty}</p>
                     </div>
                     <span className="font-semibold text-slate-900">
-                      ${(item.price * item.cartQty).toFixed(2)}
+                      ${(getItemPrice(item) * item.cartQty).toFixed(2)}
                     </span>
                   </li>
                 ))}

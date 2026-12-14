@@ -47,6 +47,13 @@ const accessories = [
     price:9,
     qty:20,
     image:'https://i.pinimg.com/1200x/5d/df/8a/5ddf8a415b410f8babaa12cc7b000c51.jpg'
+  },
+  {
+    id:8,
+    name:"Asus AC Adapter 100-240v 150W-A18",
+    price:30,
+    qty: 15,
+    image:'https://res.cloudinary.com/dzuu0ngc8/image/upload/v1782552306/products/csy2n8vv7ajubgpf1k8m.jpg'
   }
 ];
 

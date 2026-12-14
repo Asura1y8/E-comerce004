@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import products from '../Data/Product';
+import products, { DISCOUNT_PERCENT, getSalePrice } from '../Data/Product';
 import accessories from '../Data/Acceserice';
 
 function Product({ cart, onAddToCart, onDecreaseCartQuantity, onClearCart }) {
@@ -59,7 +59,7 @@ function Product({ cart, onAddToCart, onDecreaseCartQuantity, onClearCart }) {
                       )}
                       {category === 'product' && (
                         <span className="absolute top-3 left-3 bg-indigo-600/90 text-white text-xs font-semibold px-2.5 py-1 rounded-full shadow-sm">
-                          5% OFF
+                          {DISCOUNT_PERCENT}% OFF
                         </span>
                       )}
                     </div>
@@ -80,8 +80,12 @@ function Product({ cart, onAddToCart, onDecreaseCartQuantity, onClearCart }) {
                         )}
 
                         <p className="text-2xl font-bold text-indigo-600 mt-2">
-                          ${Number(pro.price).toFixed(2)}
+                          ${getSalePrice(pro).toFixed(2)}
                         </p>
+
+                        <del className="text-[18px] font-bold text-indigo-600 mt-2">
+                          ${Number(pro.price).toFixed(2)}
+                        </del>
 
                         {pro.spec && (
                           <p className="text-sm text-slate-600 mt-2 line-clamp-3">
